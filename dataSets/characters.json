@@ -1,0 +1,64 @@
+[
+    {
+        "name": "Velveteen",
+        "partner_pokemon": "Raichu",
+        "img": [
+            "./media/.png",
+            "./media/vAlt.png"
+        ],
+        "backstory": " ",
+        "memorable_quotes": [
+            " ",
+            " ",
+            ""
+        ]
+    },
+
+    {
+        "name": "Webber",
+        "partner_pokemon": "clefairy",
+         "img": [
+            "./media/.png",
+            "./media/vAlt.png"
+        ],
+        "backstory": " ",
+        "memorable_quotes": [
+            " ",
+            " ",
+            ""
+        ]
+
+    },
+
+    {
+        "name": "Prism",
+        "partner-pokemon": "cerebii",
+         "img": [
+            "./media/prism.png",
+            "./media/p-Alt.png"
+        ],
+        "backstory": "The backstory you're looking for can't be found",
+        "memorable_quotes": [
+            "dsd",
+            "srh",
+            "srhsr"
+        ]
+
+    }
+{
+        "name": "Celestine",
+        "partner-pokemon": "cerebii",
+         "img": [
+            "./media/prism.png",
+            "./media/p-Alt.png"
+        ],
+        "backstory": "The backstory you're looking for can't be found",
+        "memorable_quotes": [
+            "dsd",
+            "srh",
+            "srhsr"
+        ]
+
+    }
+    
+]

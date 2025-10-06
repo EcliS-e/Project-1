@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character API</title>
+    <link rel="stylesheet" type="text/css" href="./style.css">
+
+</head>
+
+<body>
+    <h1>Welcome to Character API</h1>
+
+    <h1>Character API</h1>
+
+    <h1>Select a character and view their info! </h1>
+    <p> Name:
+        <select id="character-select">
+            <option value="Velveteen" selected>Velveteen</option>
+            <option value="Webber">Webber</option>
+            <option value="Prism">Prism</option>
+            <option value="Velveteen">Velveteen</option>
+        </select>
+
+    <p>What info would you like?</p>
+    <input type="checkbox" name="partnerPokemon" value="partnerPokemon" checked> Partner Pokemon
+    <input type="checkbox" name="backstory" value="backstory">Backstory
+    <input type="checkbox" name="favoriteQuote" value="quote">Favorite quote
+    <!--if nothing selected, write "you haven't selected anything"!-->
+
+    <p> <button>Get</button></p>
+    <p>What info would you like?</p>
+
+    <h1>Get All Characters!</h1>
+    <p>summon the whole cast!</p>
+    <p> <button>Get</button></p>
+    <!-- gallery -->
+
+    <h1>View the pokemon</h1>
+
+    <!-- pokemon info -->
+    <!-- additional character info -->
+    <!-- add to eachother, array of 3, replace oldest one [0] -->
+    <!-- clear -->
+    <h1> Dub your favorite</h1>
+    <select id="character-select">
+        <option value="Velveteen" selected>Velveteen</option>
+        <option value="Webber">Webber</option>
+        <option value="Prism">Prism</option>
+        <option value="Velveteen">Velveteen</option>
+    </select>
+
+    <p> <button>Get</button></p>
+    <h1> Add a Character! </h1>
+    <label>Title: <input type="text" name="title"></label><br>
+    <label> backstory<input type="text" name="backstory"></label><br>
+    <label> Partner Pokemon <input type="text" name="pokemon"></label><br>
+    <label> memorable quote<input type="text" name="quote"></label><br>
+    <p> <button>POST</button></p>
+
+</body>
+
+</html>
