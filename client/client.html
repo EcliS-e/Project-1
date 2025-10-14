@@ -8,7 +8,37 @@
     <link rel="stylesheet" type="text/css" href="./style.css">
 
 </head>
+<script>
+        switch(response.status) {
+        case 200: 
+          content.innerHTML = `<b>Success</b>`;
+          break;
+        case 201:
+          content.innerHTML = `<b>Created</b>`;
+          break;
+        case 400: 
+          content.innerHTML = `<b>Bad Request</b>`;
+          break;
+        case 404: 
+          content.innerHTML = `<b>Not Found</b>`;
+          break;
+        case 204:
+          content.innerHTML = `<b>Updated(No Content)</b>`;
+          break;
+        default: 
+          content.innerHTML = `Error code not implemented by client.`;
+          break;
+      }
 
+         const obj = await response.json();
+      
+      //If we have a message, display it.
+      if(obj.message){
+        content.innerHTML += `<p>${obj.message}</p>`;
+      }
+
+
+</script>
 <body>
     <h1>Welcome to Character API</h1>
 
@@ -38,7 +68,7 @@
     <!-- gallery -->
 
     <h1>View the pokemon</h1>
-
+        
     <!-- pokemon info -->
     <!-- additional character info -->
     <!-- add to eachother, array of 3, replace oldest one [0] -->
@@ -51,7 +81,7 @@
         <option value="Velveteen">Velveteen</option>
     </select>
 
-    <p> <button>Get</button></p>
+    <p> <button>POST</button></p>
     <h1> Add a Character! </h1>
     <label>Title: <input type="text" name="title"></label><br>
     <label> backstory<input type="text" name="backstory"></label><br>
