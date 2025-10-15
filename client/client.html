@@ -9,6 +9,8 @@
 
 </head>
 <script>
+
+  const handleResponse  = async (response, parseResponse) =>  {
         switch(response.status) {
         case 200: 
           content.innerHTML = `<b>Success</b>`;
@@ -34,9 +36,72 @@
       
       //If we have a message, display it.
       if(obj.message){
-        content.innerHTML += `<p>${obj.message}</p>`;
+        content.innerHTML += `<p>${obj}</p>`;
       }
+    }
+ 
+  const sendFetchRequest = (url, method) => {
+    const options = {
+        method: acceptedType,
+        headers: {'Accept': 'application/json'},
+      }
+      console.log()
+      //asych call to server
+     const fetchPromise = fetch(url, options);
 
+    fetchPromise.then((response) => { handleResponse(response) });
+    };
+
+    const sendPost = async (characterForm) => {
+      //Grab all the info from the form
+      const url = characterForm.getAttribute('action');
+      const method = characterForm.getAttribute('method');
+      
+      const nameField = nameForm.querySelector('#nameField');
+      const bkstryField = nameForm.querySelector('#backtoryField');
+      const pokemonField = nameForm.querySelector('#pokemonField');
+      const quoteField = nameForm.querySelector('#quoteField');
+
+      //Build a data string in the FORM-URLENCODED format.
+      const formData = `name=${titleField.value}&backstory=${bkstryField.value}&partnerPokemon=${pokemonField.value}&memorableQuote=${quoteField.value}`;
+
+      //Make a fetch request and await a response. Set the method to
+      //the one provided by the form (POST). Set the headers. Content-Type
+      //is the type of data we are sending. Accept is the data we would like
+      //in response. Then add our FORM-URLENCODED string as the body of the request.
+      const response = await fetch(url, {
+        method: method,
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Accept': 'application/json',
+        },
+        body: formData,
+      });
+
+      //Once we have a response, handle it.
+      handleResponse(response);
+    };
+
+     const init = () => {
+      //Grab the form
+      const characterForm = document.querySelector('#nameForm');
+      const characterSelect = document.querySelector('#characterSelect');
+     const characterSelectOption = document.querySelector('#character-select');
+      
+      //Create an addUser function that cancels the forms default action and
+      //calls our sendPost function above.
+      const addCharacter = (e) => {
+        e.preventDefault();
+        sendPost(characterForm);
+        return false;
+      }
+      
+      //Call addUser when the submit event fires on the form.
+    characterForm.addEventListener('submit', addCharacter);
+    characterSelect.addEventListener('click', sendFetchRequest(characterSelectOption.value, characterSelect.name));
+   // characterPokemon.addEventListener('click', sendFetchRequest(characterSelectOption.value, characterSelect.name));
+      
+    };
 
 </script>
 <body>
@@ -50,8 +115,12 @@
             <option value="Velveteen" selected>Velveteen</option>
             <option value="Webber">Webber</option>
             <option value="Prism">Prism</option>
-            <option value="Velveteen">Velveteen</option>
+            <option value="Celestine">Celestine</option>
         </select>
+        
+        
+        <p> <button id="characterSelect" name="GET">Get</button><button id="characterSelect" name="HEAD">Get</button></p>
+
 
     <p>What info would you like?</p>
     <input type="checkbox" name="partnerPokemon" value="partnerPokemon" checked> Partner Pokemon
@@ -59,7 +128,9 @@
     <input type="checkbox" name="favoriteQuote" value="quote">Favorite quote
     <!--if nothing selected, write "you haven't selected anything"!-->
 
-    <p> <button>Get</button></p>
+    <p> <button id="character-select">Get</button></p>
+
+
     <p>What info would you like?</p>
 
     <h1>Get All Characters!</h1>
@@ -69,26 +140,42 @@
 
     <h1>View the pokemon</h1>
         
+   <form id="PokemonForm">
+    <label for="pokemon">  Pokemon 
+    <input id="pokemonSearch" type="text" name="pokemon"></label><br>
+      <input type="submit" name="GET"> 
+    </form>
+
+
+
+
     <!-- pokemon info -->
     <!-- additional character info -->
     <!-- add to eachother, array of 3, replace oldest one [0] -->
     <!-- clear -->
     <h1> Dub your favorite</h1>
-    <select id="character-select">
+    <select id="favorite-character">
         <option value="Velveteen" selected>Velveteen</option>
         <option value="Webber">Webber</option>
         <option value="Prism">Prism</option>
         <option value="Velveteen">Velveteen</option>
     </select>
 
-    <p> <button>POST</button></p>
-    <h1> Add a Character! </h1>
-    <label>Title: <input type="text" name="title"></label><br>
-    <label> backstory<input type="text" name="backstory"></label><br>
-    <label> Partner Pokemon <input type="text" name="pokemon"></label><br>
-    <label> memorable quote<input type="text" name="quote"></label><br>
-    <p> <button>POST</button></p>
+    <p> <button id="postFave">POST</button></p>
 
+    <h1> Add a Character! </h1>
+  <form id="characterForm" action="/addCharacter" method="post">
+    <label for="title">Title:</label> 
+    <input id="titleField" type="text" name="title"><br>
+    <label for="backstory"> backstory
+    <input id="backstoryField" type="text" name="backstory"></label><br>
+    <label for="partner"> Partner Pokemon 
+    <input id="pokemonField" type="text" name="pokemon"></label><br>
+    <label for="quote"></label>
+      memorable quote
+      <input id="quoteField" type="text" name="quote"></label><br>
+      <input type="submit" name="post"> 
+    </form>
 </body>
 
 </html>

@@ -1,64 +1,51 @@
 [
+    
     {
         "name": "Velveteen",
         "partner_pokemon": "Raichu",
-        "img": [
-            "./media/.png",
-            "./media/vAlt.png"
-        ],
-        "backstory": " ",
+        "backstory": "Number one menace in Somepleace. No one knows how she got here, but they sometimes wish she would leave.",
         "memorable_quotes": [
-            " ",
-            " ",
-            ""
+            "I'm going to remember this",
+            "Ugh!",
+            "Oooo, a claw machine!"
         ]
     },
 
     {
         "name": "Webber",
-        "partner_pokemon": "clefairy",
-         "img": [
-            "./media/.png",
-            "./media/vAlt.png"
-        ],
-        "backstory": " ",
+        "partner_pokemon": "Pichu",
+        "backstory": "Number one pessimist of Someplace. He's quite the pleasure to be around.",
         "memorable_quotes": [
-            " ",
-            " ",
-            ""
+            "Don't rope me into this.",
+            "Can I go home? I don't like it here.",
+            "Oh bother."
         ]
 
     },
 
     {
         "name": "Prism",
-        "partner-pokemon": "cerebii",
-         "img": [
-            "./media/prism.png",
-            "./media/p-Alt.png"
-        ],
+        "partner-pokemon": "Cerebii",
         "backstory": "The backstory you're looking for can't be found",
         "memorable_quotes": [
             "dsd",
             "srh",
-            "srhsr"
+            "Not Found."
         ]
 
-    }
-{
+    },
+    {
         "name": "Celestine",
-        "partner-pokemon": "cerebii",
-         "img": [
-            "./media/prism.png",
-            "./media/p-Alt.png"
-        ],
-        "backstory": "The backstory you're looking for can't be found",
+        "partner-pokemon": "Clefairy",
+        "backstory": "I'm sorry, I don't remember.",
         "memorable_quotes": [
-            "dsd",
-            "srh",
-            "srhsr"
+            "Oh my!",
+            "I don't think this is the proper way to do this",
+            "I think I met "
         ]
 
     }
+
+
     
 ]

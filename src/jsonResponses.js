@@ -1,5 +1,7 @@
-const characters = {};
-
+const cast = require('../dataSets/characters.json');
+const pokemon = require('../dataSets/pokedex.json');
+console.log(cast)
+//import pokemon  from '../dataSets/pokedex.json' assert {type: json};
 // function to respond with a json object
 // takes request, response, status code and object to send
 const respondJSON = (request, response, status, object) => {
@@ -22,7 +24,7 @@ const respondJSON = (request, response, status, object) => {
 // return user object as JSON
 const getCharacters = (request, response) => {
   const responseJSON = {
-    users,
+    cast
   };
 
   respondJSON(request, response, 200, responseJSON);
@@ -50,7 +52,7 @@ const addCharacter = (request, response) => {
   // default status code to 204 updated
   let responseCode = 204;
 
-  if (characters[name]){
+  if (cast[name]){
     responseJSON.id = 'already exists';
      responseJSON.message = `This name already exists. Try a different name!`
    return respondJSON(request, response, 400, responseJSON);

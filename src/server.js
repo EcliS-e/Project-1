@@ -39,7 +39,7 @@ const parseBody = (request, response, handler) => {
 const handlePost = (request, response, parsedUrl) => {
 
 
-    parseBody(request, response, jsonHandler.addUser);
+    parseBody(request, response, jsonHandler.addCharacter);
   
 };
 
