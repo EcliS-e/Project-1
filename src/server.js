@@ -31,7 +31,7 @@ const parseBody = (request, response, handler) => {
     request.body = query.parse(bodyString);
 
     // call the handler function
-    handler(request, response);
+    jsonHandler.addCharacter(request, response);
   });
 };
 

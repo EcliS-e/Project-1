@@ -57,10 +57,10 @@
       const url = characterForm.getAttribute('action');
       const method = characterForm.getAttribute('method');
       
-      const nameField = nameForm.querySelector('#nameField');
-      const bkstryField = nameForm.querySelector('#backtoryField');
-      const pokemonField = nameForm.querySelector('#pokemonField');
-      const quoteField = nameForm.querySelector('#quoteField');
+      const nameField = nameForm.querySelector('#name');
+      const bkstryField = nameForm.querySelector('#backtory');
+      const pokemonField = nameForm.querySelector('#pokemon');
+      const quoteField = nameForm.querySelector('#quote');
 
       //Build a data string in the FORM-URLENCODED format.
       const formData = `name=${titleField.value}&backstory=${bkstryField.value}&partnerPokemon=${pokemonField.value}&memorableQuote=${quoteField.value}`;
@@ -85,7 +85,7 @@
      const init = () => {
       //Grab the form
       const characterForm = document.querySelector('#nameForm');
-      const characterSelect = document.querySelector('#characterSelect');
+      const characterSelect = document.querySelector('#characterGet');
      const characterSelectOption = document.querySelector('#character-select');
       
       //Create an addUser function that cancels the forms default action and
@@ -95,13 +95,14 @@
         sendPost(characterForm);
         return false;
       }
-      
+     
       //Call addUser when the submit event fires on the form.
     characterForm.addEventListener('submit', addCharacter);
-    characterSelect.addEventListener('click', sendFetchRequest(characterSelectOption.value, characterSelect.name));
+    characterSelect.addEventListener('click', sendFetchRequest(characterSelectOption.option.value, characterSelect.name));
    // characterPokemon.addEventListener('click', sendFetchRequest(characterSelectOption.value, characterSelect.name));
+    console.log(characterSelectOption.option.value);
       
-    };
+    }; 
 
 </script>
 <body>
@@ -119,7 +120,7 @@
         </select>
         
         
-        <p> <button id="characterSelect" name="GET">Get</button><button id="characterSelect" name="HEAD">Get</button></p>
+        <p> <button id="characterGet" name="GET">Get</button><button id="characterHead" name="HEAD">HEAD</button></p>
 
 
     <p>What info would you like?</p>
@@ -141,7 +142,7 @@
     <h1>View the pokemon</h1>
         
    <form id="PokemonForm">
-    <label for="pokemon">  Pokemon 
+    <label for="pokemonForm">  Pokemon 
     <input id="pokemonSearch" type="text" name="pokemon"></label><br>
       <input type="submit" name="GET"> 
     </form>
@@ -166,14 +167,14 @@
     <h1> Add a Character! </h1>
   <form id="characterForm" action="/addCharacter" method="post">
     <label for="title">Title:</label> 
-    <input id="titleField" type="text" name="title"><br>
+    <input id="title" type="text" name="title"><br>
     <label for="backstory"> backstory
-    <input id="backstoryField" type="text" name="backstory"></label><br>
+    <input id="backstory" type="text" name="backstory"></label><br>
     <label for="partner"> Partner Pokemon 
-    <input id="pokemonField" type="text" name="pokemon"></label><br>
+    <input id="pokemon" type="text" name="pokemon"></label><br>
     <label for="quote"></label>
       memorable quote
-      <input id="quoteField" type="text" name="quote"></label><br>
+      <input id="quote" type="text" name="quote"></label><br>
       <input type="submit" name="post"> 
     </form>
 </body>

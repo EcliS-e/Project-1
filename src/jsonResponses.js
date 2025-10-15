@@ -38,13 +38,13 @@ const addCharacter = (request, response) => {
   // grab name and age out of request.body for convenience
   // If either name or age do not exist in the request,
   // they will be set to undefined
-  const { name, pokemon} = request.body;
+  const { name, backstory, pokemon, quote} = request.body;
 
   // check to make sure we have both fields
   // We might want more validation than just checking if they exist
   // This could easily be abused with invalid types (such as booleans, numbers, etc)
   // If either are missing, send back an error message as a 400 badRequest
-  if (!name || !pokemon) {
+  if (!name || !pokemon || !backstory || !quote) {
     responseJSON.id = 'missingParams';
     return respondJSON(request, response, 400, responseJSON);
   }
@@ -70,4 +70,11 @@ const addCharacter = (request, response) => {
 
 
   } 
+
+}
+
+export {
+  addCharacter,
+  getCharacters
+
 }
